@@ -83,32 +83,7 @@ Then press **Run Demo Videos** in the header.
 
 ---
 
-## 3. The demo script (what you will see)
-
-All three clips are 46 s long, start together on a shared wall clock, and loop.
-
-| time | CAM_01 · Aisle 7 | CAM_02 · Corridor/Checkout | CAM_03 · Staff door/Exit |
-| --- | --- | --- | --- |
-| 1-6 s | red-jacket shopper walks into the high-value aisle | a blue-jacket shopper pays and leaves through a checkout lane (no alert) | yellow-jacket person walks to the staff-only door |
-| 6-14 s | shopper lingers → **LOITERING** incident at 8 s dwell (amber) | - | enters `staff_only` → **UNAUTHORIZED_ZONE**, escalated instantly (red) |
-| 14-18 s | dwell continues, picks up an item | - | - |
-| 19-22 s | walks out of frame | Re-ID match `CAM_01 → CAM_02` (cosine ≈ 0.82-0.93, 6-7 s later) | - |
-| 21-30 s | - | walks past the checkout lanes → reaches the exit gate → **ESCALATED** (bypass) | - |
-| 31-38 s | - | leaves | Re-ID match `CAM_02 → CAM_03` → third breadcrumb on the floorplan |
-| 33-44 s | - | blue shopper returns **through** a checkout lane and exits (no alert — the rule is provably not a blanket "person near exit" rule) | - |
-
-Every incident writes `/clips/INC-0001.jpg` (blurred snapshot) and `/clips/INC-0001.mp4`
-(5 s loop, H.264, `+faststart`). Escalations add `INC-0001_escalated.*`.
-
-Regenerate the videos at any time:
-
-```bash
-python -m cv_pipeline.generate_sample_videos --force
-```
-
----
-
-## 4. Privacy & responsible AI (mandatory design rules)
+## 3. Privacy & responsible AI (mandatory design rules)
 
 | Rule | How it is enforced in code |
 | --- | --- |
@@ -123,7 +98,7 @@ python -m cv_pipeline.generate_sample_videos --force
 
 ---
 
-## 5. API
+## 4. API
 
 | Method | Path | Purpose |
 | --- | --- | --- |
@@ -162,7 +137,7 @@ WebSocket event types: `hello`, `system`, `track_update` (≈3 Hz, drives the fl
 
 ---
 
-## 6. Production mode (live RTSP)
+## 5. Production mode (live RTSP)
 
 Demo and production share the same pipeline; only the frame source changes.
 
@@ -186,7 +161,7 @@ INSTALL_FULL_STACK=1 ./start.sh
 
 ---
 
-## 7. Configuration
+## 6. Configuration
 
 `cv_pipeline/zones.json` is the single source of truth: store metadata, thresholds, camera
 topology, and per-camera zones (normalised polygons) plus their floorplan projection.
@@ -226,7 +201,7 @@ Environment variables: see `.env.example` (`PORT`, `SAFEAISLE_AUTOSTART`,
 
 ---
 
-## 8. Project structure
+## 7. Project structure
 
 ```
 cv_pipeline/
@@ -275,7 +250,7 @@ hardware acceleration.
 
 ---
 
-## 9. Tests
+## 8. Tests
 
 ```bash
 python -m tests.smoke_test          # 32 checks: zones, rules, Re-ID, handoff window, TTL, blur, clips
@@ -287,7 +262,7 @@ The suite needs no test framework and no network; it exercises the real pipeline
 
 ---
 
-## 10. Troubleshooting
+## 9. Troubleshooting
 
 | Symptom | Fix |
 | --- | --- |
@@ -301,7 +276,7 @@ The suite needs no test framework and no network; it exercises the real pipeline
 
 ---
 
-## 11. Known limitations
+## 10. Known limitations
 
 * Re-ID is appearance-only by design (no gait, no face). Identical uniforms can confuse it; that is
   why a match needs 3 consecutive confirmations and a human decision.
