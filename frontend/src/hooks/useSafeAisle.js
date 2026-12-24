@@ -35,6 +35,8 @@ export function useSafeAisle() {
     setNotice({ text, tone, at: Date.now() })
   }, [])
 
+  const clearNotice = useCallback(() => setNotice(null), [])
+
   useEffect(() => {
     let cancelled = false
     Promise.all([api.status(), api.config(), api.incidents()])
@@ -227,6 +229,6 @@ export function useSafeAisle() {
     startDemo,
     resetDemo,
     review,
-    clearNotice: () => setNotice(null),
+    clearNotice,
   }
 }
