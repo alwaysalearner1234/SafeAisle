@@ -1,3 +1,5 @@
+import { absUrl } from './base'
+
 export const STATUS = {
   ACTIVE_TRACKING: {
     label: 'Active Tracking',
@@ -92,5 +94,5 @@ export function countdown(expiresAt) {
 
 export function mediaUrl(url, version) {
   if (!url) return null
-  return version ? `${url}?v=${Math.round(version)}` : url
+  return absUrl(version ? `${url}?v=${Math.round(version)}` : url)
 }

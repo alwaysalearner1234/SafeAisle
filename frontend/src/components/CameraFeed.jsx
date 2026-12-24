@@ -1,4 +1,5 @@
 import { AlertTriangle, Cpu, Gauge, Radio, ScanLine, VideoOff } from 'lucide-react'
+import { absUrl } from '../lib/base'
 import { cx, statusMeta } from '../lib/format'
 
 function ZoneLegend({ zones }) {
@@ -22,7 +23,7 @@ export default function CameraFeed({ camera, track, demoRunning, runKey }) {
   const runtime = camera.runtime || {}
   const live = demoRunning && ['live', 'starting'].includes(runtime.status)
   const meta = track?.status ? statusMeta(track.status) : null
-  const streamUrl = live ? `/api/stream/${camera.id}?run=${runKey}` : null
+  const streamUrl = live ? absUrl(`/api/stream/${camera.id}?run=${runKey}`) : null
 
   return (
     <figure

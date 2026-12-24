@@ -1,7 +1,9 @@
+import { API_BASE, absUrl } from './base'
+
 const jsonHeaders = { 'Content-Type': 'application/json' }
 
 async function request(path, options = {}) {
-  const res = await fetch(path, options)
+  const res = await fetch(absUrl(path), options)
   if (!res.ok) {
     let detail = res.statusText
     try {
@@ -35,6 +37,10 @@ export const api = {
 }
 
 export function wsUrl() {
+  if (API_BASE) {
+    const { protocol, host } = new URL(API_BASE)
+    return `${protocol === 'https:' ? 'wss' : 'ws'}://${host}/ws/alerts`
+  }
   const proto = window.location.protocol === 'https:' ? 'wss' : 'ws'
   return `${proto}://${window.location.host}/ws/alerts`
 }

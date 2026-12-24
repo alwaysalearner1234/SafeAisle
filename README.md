@@ -81,6 +81,23 @@ cd frontend && npm install && npm run dev                     # UI on :12001, pr
 
 Then press **Run Demo Videos** in the header.
 
+### Vercel (dashboard only)
+
+`vercel.json` at the repo root builds the React dashboard and serves it as a static site
+(`frontend/dist`, SPA rewrites for `/api`, `/clips` and `/ws` excluded). Vercel cannot host the
+CV pipeline — no long-lived MJPEG or WebSocket support — so point the dashboard at a running
+backend with one build-time variable:
+
+```bash
+# Vercel → Project → Settings → Environment Variables
+VITE_API_BASE = https://your-safeaisle-host      # empty = same origin (default)
+```
+
+The dashboard then calls `<VITE_API_BASE>/api/...`, streams from `<VITE_API_BASE>/api/stream/...`
+and opens `<VITE_API_BASE>` over `wss://` for `/ws/alerts`. The backend already allows cross-origin
+requests (`CORSMiddleware`, `allow_origins=["*"]`). Without the variable the UI still builds and
+renders; it just reports the backend as offline.
+
 ---
 
 ## 3. Privacy & responsible AI (mandatory design rules)

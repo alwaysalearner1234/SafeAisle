@@ -155,6 +155,21 @@ export function useSafeAisle() {
     }
   }, [pushLog])
 
+  useEffect(() => {
+    if (connected) return undefined
+    const poll = () =>
+      Promise.all([api.status(), api.incidents()])
+        .then(([s, inc]) => {
+          setStatus(s)
+          setIncidents(inc)
+          runRef.current = Boolean(s?.demo_running)
+        })
+        .catch(() => {})
+    poll()
+    const id = setInterval(poll, 4000)
+    return () => clearInterval(id)
+  }, [connected])
+
   const startDemo = useCallback(async () => {
     setBusy(true)
     try {
