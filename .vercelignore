@@ -1,0 +1,15 @@
+# The Vercel project hosts the dashboard only; the CV backend needs long-lived
+# MJPEG/WebSocket connections and OpenCV/FAISS, which the serverless runtime
+# cannot provide. Excluding the Python tree also stops Vercel from detecting
+# backend/main.py and trying to build a FastAPI function instead of the SPA.
+backend
+cv_pipeline
+tests
+videos
+*.py
+requirements.txt
+requirements-full.txt
+Dockerfile
+docker-compose.yml
+start.sh
+AGENTS.md

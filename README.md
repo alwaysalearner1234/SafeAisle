@@ -84,7 +84,9 @@ Then press **Run Demo Videos** in the header.
 ### Vercel (dashboard only)
 
 `vercel.json` at the repo root builds the React dashboard and serves it as a static site
-(`frontend/dist`, SPA rewrites for `/api`, `/clips` and `/ws` excluded). Vercel cannot host the
+(`frontend/dist`, SPA rewrites for `/api`, `/clips` and `/ws` excluded). It pins `framework: "vite"`
+and `.vercelignore` drops `backend/`, so Vercel does not mistake this Python repo for a FastAPI
+project and try to build `backend/main.py` as a serverless function. Vercel cannot host the
 CV pipeline — no long-lived MJPEG or WebSocket support — so point the dashboard at a running
 backend with one build-time variable:
 
