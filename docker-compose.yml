@@ -1,0 +1,23 @@
+services:
+  safeaisle:
+    build:
+      context: .
+      args:
+        # set to 1 to bake in ultralytics (YOLOv8) + boxmot (ByteTrack/OSNet)
+        INSTALL_FULL_STACK: "${INSTALL_FULL_STACK:-0}"
+    image: safeaisle:latest
+    container_name: safeaisle
+    ports:
+      - "${PORT:-12000}:12000"
+    environment:
+      SAFEAISLE_AUTOSTART: "${SAFEAISLE_AUTOSTART:-0}"
+      SAFEAISLE_INCIDENT_TTL: "${SAFEAISLE_INCIDENT_TTL:-1800}"
+      SAFEAISLE_LOG_LEVEL: "${SAFEAISLE_LOG_LEVEL:-INFO}"
+    volumes:
+      # evidence artifacts (face-blurred snapshots + 5 s clips)
+      - clips:/app/backend/clips
+    shm_size: "256mb"
+    restart: unless-stopped
+
+volumes:
+  clips:

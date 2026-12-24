@@ -1,0 +1,338 @@
+{
+  "store": {
+    "name": "D-Mart Andheri East - Store #114",
+    "floorplan": {
+      "width": 1000,
+      "height": 600
+    }
+  },
+  "thresholds": {
+    "loiter_seconds": 8,
+    "loiter_min_track_seconds": 1.5,
+    "handoff_min_seconds": 3,
+    "handoff_max_seconds": 15,
+    "reid_similarity": 0.78,
+    "embedding_ttl_seconds": 1800,
+    "incident_ttl_seconds": 1800,
+    "clip_seconds": 5,
+    "clip_pre_roll_seconds": 3,
+    "track_min_hits": 4,
+    "track_max_age": 12,
+    "stream_fps": 12,
+    "reid_confirm_frames": 3
+  },
+  "topology": {
+    "CAM_01": [
+      "CAM_02"
+    ],
+    "CAM_02": [
+      "CAM_01",
+      "CAM_03"
+    ],
+    "CAM_03": [
+      "CAM_02"
+    ]
+  },
+  "cameras": [
+    {
+      "id": "CAM_01",
+      "name": "Aisle 7 - High Value Electronics",
+      "location": "Aisle 7 (Electronics)",
+      "video": "videos/cam_01_aisle.mp4",
+      "detector": "motion",
+      "node": {
+        "x": 200,
+        "y": 62
+      },
+      "map_area": {
+        "x": 64,
+        "y": 100,
+        "w": 300,
+        "h": 169
+      },
+      "zones": [
+        {
+          "id": "high_value_aisle",
+          "label": "High-Value Aisle",
+          "type": "high_value_aisle",
+          "color": "#f59e0b",
+          "polygon": [
+            [
+              0.255,
+              0.27
+            ],
+            [
+              0.745,
+              0.27
+            ],
+            [
+              0.785,
+              0.93
+            ],
+            [
+              0.215,
+              0.93
+            ]
+          ]
+        },
+        {
+          "id": "shelf_zone",
+          "label": "Glass Cabinet",
+          "type": "shelf",
+          "color": "#38bdf8",
+          "polygon": [
+            [
+              0.79,
+              0.12
+            ],
+            [
+              0.975,
+              0.12
+            ],
+            [
+              0.975,
+              0.95
+            ],
+            [
+              0.8,
+              0.95
+            ]
+          ]
+        },
+        {
+          "id": "staff_only_zone",
+          "label": "Staff Access Door",
+          "type": "staff_only",
+          "color": "#ef4444",
+          "polygon": [
+            [
+              0.03,
+              0.03
+            ],
+            [
+              0.215,
+              0.03
+            ],
+            [
+              0.215,
+              0.21
+            ],
+            [
+              0.03,
+              0.21
+            ]
+          ]
+        }
+      ],
+      "tracker": "iou"
+    },
+    {
+      "id": "CAM_02",
+      "name": "Main Corridor - Checkout Lanes",
+      "location": "Checkout Corridor",
+      "video": "videos/cam_02_corridor_checkout.mp4",
+      "detector": "motion",
+      "node": {
+        "x": 500,
+        "y": 322
+      },
+      "map_area": {
+        "x": 330,
+        "y": 344,
+        "w": 340,
+        "h": 191
+      },
+      "zones": [
+        {
+          "id": "corridor",
+          "label": "Corridor",
+          "type": "transit",
+          "color": "#94a3b8",
+          "polygon": [
+            [
+              0.02,
+              0.28
+            ],
+            [
+              0.34,
+              0.28
+            ],
+            [
+              0.34,
+              0.74
+            ],
+            [
+              0.02,
+              0.74
+            ]
+          ]
+        },
+        {
+          "id": "checkout_zone",
+          "label": "Checkout Zone",
+          "type": "checkout",
+          "color": "#22c55e",
+          "polygon": [
+            [
+              0.36,
+              0.17
+            ],
+            [
+              0.7,
+              0.17
+            ],
+            [
+              0.7,
+              0.83
+            ],
+            [
+              0.36,
+              0.83
+            ]
+          ]
+        },
+        {
+          "id": "shelf_zone",
+          "label": "Impulse Display",
+          "type": "shelf",
+          "color": "#38bdf8",
+          "polygon": [
+            [
+              0.02,
+              0.76
+            ],
+            [
+              0.3,
+              0.76
+            ],
+            [
+              0.3,
+              0.97
+            ],
+            [
+              0.02,
+              0.97
+            ]
+          ]
+        },
+        {
+          "id": "exit_gate",
+          "label": "Exit Gate",
+          "type": "exit",
+          "color": "#a855f7",
+          "polygon": [
+            [
+              0.855,
+              0.28
+            ],
+            [
+              0.985,
+              0.28
+            ],
+            [
+              0.985,
+              0.95
+            ],
+            [
+              0.855,
+              0.95
+            ]
+          ]
+        }
+      ],
+      "tracker": "iou"
+    },
+    {
+      "id": "CAM_03",
+      "name": "Staff Door - Exit Gate",
+      "location": "Staff Room / Exit",
+      "video": "videos/cam_03_staff_exit.mp4",
+      "detector": "motion",
+      "node": {
+        "x": 790,
+        "y": 62
+      },
+      "map_area": {
+        "x": 620,
+        "y": 100,
+        "w": 300,
+        "h": 169
+      },
+      "zones": [
+        {
+          "id": "staff_only_zone",
+          "label": "Staff Only",
+          "type": "staff_only",
+          "color": "#ef4444",
+          "polygon": [
+            [
+              0.045,
+              0.16
+            ],
+            [
+              0.265,
+              0.16
+            ],
+            [
+              0.265,
+              0.61
+            ],
+            [
+              0.045,
+              0.61
+            ]
+          ]
+        },
+        {
+          "id": "checkout_zone",
+          "label": "Lane 3 (edge)",
+          "type": "checkout",
+          "color": "#22c55e",
+          "polygon": [
+            [
+              0.295,
+              0.65
+            ],
+            [
+              0.525,
+              0.65
+            ],
+            [
+              0.525,
+              0.93
+            ],
+            [
+              0.295,
+              0.93
+            ]
+          ]
+        },
+        {
+          "id": "exit_gate",
+          "label": "Exit Gate",
+          "type": "exit",
+          "color": "#a855f7",
+          "polygon": [
+            [
+              0.7,
+              0.28
+            ],
+            [
+              0.965,
+              0.28
+            ],
+            [
+              0.965,
+              0.95
+            ],
+            [
+              0.7,
+              0.95
+            ]
+          ]
+        }
+      ],
+      "tracker": "iou"
+    }
+  ]
+}

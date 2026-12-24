@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+node_modules/
+frontend/dist/
+backend/clips/*
+!backend/clips/.gitkeep
+.pytest_cache/
+.DS_Store
+*.log
+
+# model weights (downloaded on demand)
+*.pt
+*.onnx

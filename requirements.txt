@@ -1,0 +1,8 @@
+# SafeAisle backend + computer vision pipeline
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+opencv-python-headless>=4.9
+numpy>=1.26
+imageio-ffmpeg>=0.5      # bundles a static ffmpeg binary for H.264 clips
+faiss-cpu>=1.8           # cosine-similarity index for Re-ID handoff

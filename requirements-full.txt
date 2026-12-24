@@ -1,0 +1,5 @@
+# Optional "full" CV stack. SafeAisle detects these at runtime and uses them
+# automatically; without them the built-in fallbacks keep Demo Mode working.
+-r requirements.txt
+ultralytics>=8.2         # YOLOv8 person detector
+boxmot>=11               # ByteTrack tracker + OSNet Re-ID backbone
